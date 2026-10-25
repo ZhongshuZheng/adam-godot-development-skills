@@ -6,12 +6,15 @@
 
 - 把本仓库作为 Codex 的工作目录时，按任务选择 `.agents/skills/` 中相关的技能；也可以显式指定技能名。
 - 在别的 Godot 项目中使用时，复制所需的技能文件夹到该项目的 `.agents/skills/`；项目特有的约定写在该项目自己的 `AGENTS.md`，不要改成通用规则。
+- 新建独立游戏项目时从 `godot-project-onboarding` 开始，只接入当前需要的技能，并记录本库提交号；每个功能仍独立讨论，不使用固定需求表单。
 - 通常从 `godot-feature-spec` 开始，需求稳定后使用 `godot-feature-build`，完成时使用 `godot-verify` 和 `godot-dev-docs`。其余技能按实际工作调用。
 - 每个项目先确定 Godot 主版本、脚本语言、目标平台和已有目录；技能不能替代这些项目决定。引擎 API 以项目版本对应的官方文档为准。
 
 | 技能 | 何时用 |
 | --- | --- |
 | `godot-feature-spec` | 把口头功能想法整理成可验收的需求 |
+| `godot-project-onboarding` | 让新的独立游戏目录接入技能、Git 与可选的 Godot AI |
+| `software-development-standards` | 控制代码改动范围、设计和兼容性 |
 | `godot-docs` | 查证 Godot API、版本差异和官方实践 |
 | `godot-project-design` | 设计目录、场景与模块边界 |
 | `godot-feature-build` | 实现一个已明确的功能切片 |
@@ -29,6 +32,8 @@
 
 本机现已安装并验证 `godot-ai` MCP；它作为每个游戏项目单独启用的编辑器工具使用，不替代游戏行为测试。安装位置见 [本机工具记录](local-tooling.md)。
 
+已阅读并整理常用官方章节：[Godot 4.7 主题索引](.agents/skills/godot-docs/references/godot-4.7-index.md)。索引按开发问题导航，使用时仍需核对目标项目的引擎版本。
+
 ## 调研来源与取舍
 
-参见 [调研笔记](research.md)。本库的文字为独立编写；引擎行为优先依据 Godot 官方文档。
+参见 [调研笔记](research.md)。本库以独立编写为主，软件开发规范改写自用户提供的个人技能；引擎行为优先依据 Godot 官方文档。
