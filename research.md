@@ -19,3 +19,9 @@
 - [命令行](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)、[调试器面板](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html)、[Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html)：支持无界面检查、运行观察和有依据的性能分析。
 
 这是一份按任务索引的摘要，不是“通读全部 Godot 文档”的替代品；查具体 API 时使用与项目引擎版本匹配的类参考。
+
+## 技能文件抽样复核
+
+再次检查时，阅读了合集中的 [GDScript](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-gdscript/SKILL.md)、[场景节点](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-nodes-scenes/SKILL.md)、[UI](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-ui-control/SKILL.md)、[Resource](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-resources/SKILL.md)、[无界面测试](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-gdscript-headless-testing/SKILL.md)、[资源制作](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/create-game-assets/SKILL.md) 和 [存档](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/save-systems/SKILL.md)，以及 [godot-ai 的验证技能](https://github.com/hi-godot/godot-ai/blob/main/.claude/skills/verification/SKILL.md) 和 [gai 技能目录](https://github.com/godot-fun/gai/blob/main/.agents/skills/README.md)。
+
+结论：无界面测试的首次导入、失败退出码，以及资源交接清单的状态与规格值得纳入本库，已用独立措辞写入。合集中的 API 示例有明确 Godot 版本前提，存档和类型专属技能应等具体项目需要时再评估；gai 的大量音视频处理技能需要其执行脚本及依赖；godot-ai 的验证技能针对该插件自身的 Python/GDScript 工程。现在下载或整合整个仓库会增加维护量，对当前跨项目工作流没有额外收益。未来若某个项目需要一个具体实现，可按固定提交版本、许可证和项目版本单独评估。
