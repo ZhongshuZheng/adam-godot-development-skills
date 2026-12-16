@@ -6,7 +6,7 @@
 
 - 编辑器可执行文件为 `/Applications/Godot.app/Contents/MacOS/Godot`，`--version` 返回 `4.8.stable.official.6b1d9928d`。命令行未配置 `godot` 时可直接使用这个完整路径。
 - 在独立临时项目中检查了首次导入、GDScript 解析、SceneTree 测试和限帧启动。测试成功和显式失败分别返回 0 和 1。故意制造的解析错误与运行时 `push_error()` 都有错误日志，退出码仍为 0。命令见[验证技能](.agents/skills/godot-verify/SKILL.md)。
-- 使用本机 Codex CLI 的 `skills/list` 核对了技能库、工作区根目录和选择性复制后的游戏仓库子目录。未在这台 Mac 验证 Godot AI 或图形交互。
+- 用临时用户目录运行 README 中的 macOS 链接命令，通过 Codex CLI 的 `skills/list` 检查两层技能。两个临时游戏仓库的子目录各发现 13 个用户级通用技能和 1 个本项目内部技能，父目录仅发现 13 个通用技能。未在这台 Mac 验证 Godot AI 或图形交互。
 
 ## Windows · 2026-10-25
 
