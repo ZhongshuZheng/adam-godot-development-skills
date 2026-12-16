@@ -58,6 +58,13 @@ Windows 创建[符号链接](https://learn.microsoft.com/en-us/powershell/module
 - **更新通用库**时，每位成员在本地通用库检查 `git status`，按团队约定更新。跟踪主分支时可用 `git pull --ff-only`。链接跟随本地工作树，包括未提交修改。需要一致版本时共享提交号，用 `git rev-parse HEAD` 核对。移动通用库后需重新核对本机链接。
 - **从旧的按游戏复制方式迁移**时，先比对旧副本与原来源版本，保留项目定制并给内部技能独立命名。确认团队已接入用户级通用库后，再通过游戏仓库的正常变更流程移除冗余副本。复查同名项、内部技能和引用文件。
 
+## 跨会话协作
+
+初始化项目时用 `godot-project-onboarding` 将[长期协作条款](.agents/skills/godot-project-onboarding/assets/project-agents.md)合并到游戏自己的 `AGENTS.md`。已有项目接入时保留现有规范和文档入口。
+
+- 新会话从项目索引（默认 `docs/README.md`）恢复进度。讨论、实现和验证有进展就更新相关主题，及时修正过时的结论与链接。
+- 玩法由用户确认。未讨论过的数值、例外或临时兜底，先说明影响并等用户决定。待定期间可以继续独立工作。
+
 ## 按任务选择
 
 | 当前任务 | 技能 |
@@ -72,7 +79,7 @@ Windows 创建[符号链接](https://learn.microsoft.com/en-us/powershell/module
 | 接入、替换或交接素材 | [godot-assets](.agents/skills/godot-assets/SKILL.md) |
 | 设计可调整的配置，区分共享数据与实例状态 | [godot-game-data](.agents/skills/godot-game-data/SKILL.md) |
 | 评审代码、重构和兼容性 | [software-development-standards](.agents/skills/software-development-standards/SKILL.md) |
-| 维护项目文档、决策和交接记录 | [godot-dev-docs](.agents/skills/godot-dev-docs/SKILL.md) |
+| 恢复上下文、维护索引、决策与交接记录 | [godot-dev-docs](.agents/skills/godot-dev-docs/SKILL.md) |
 | 管理 Git 变更、资源元数据与远端同步 | [godot-git](.agents/skills/godot-git/SKILL.md) |
 | 按需连接或操作正在运行的编辑器 | [godot-ai-mcp](.agents/skills/godot-ai-mcp/SKILL.md) |
 
