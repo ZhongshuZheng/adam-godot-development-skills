@@ -1,16 +1,34 @@
 ---
 name: godot-verify
-description: 验证 Godot 功能的脚本、场景、交互、错误日志及必要的性能指标；适用于实现或修复后，按具体风险选择检查方式。
+description: 验证 Godot 功能或修复，排查脚本、场景与交互故障。按风险选择无界面检查、运行测试、手动操作或性能分析。
 ---
 
-# 分层验证
+# 验证 Godot 功能
 
-以该需求已确认的验收场景为依据，先确认目标项目的 Godot 可执行文件和版本。对于规则计算等独立逻辑，验证正常路径、关键边界和失败路径；项目已有测试框架时优先沿用。无界面运行与脚本检查可参考 [Godot 4.7 官方命令行说明](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html)，其他引擎版本切换对应文档。全新检出项目若缺少导入缓存，先运行 `--headless --path <项目目录> --import`；测试脚本需明确结束并以失败退出码报告失败，不能仅凭输出文字判断通过。通过解析也不等于游戏行为正确。
+从验收场景或缺陷复现步骤出发，明确要观察的结果。优先运行项目已有的相关测试，覆盖改动涉及的正常路径、关键边界和失败路径。确认项目要求的引擎版本与实际可执行文件匹配。C# 改动还需用项目的 .NET 构建流程检查编译。
 
-场景或 UI 变更应在运行中的游戏里实际操作，检查输入、视觉反馈、切换与窗口尺寸。读 Godot 输出面板、调试器和日志，区分新错误与已有错误，并保留可复现步骤。
+## 命令行检查
 
-若目标项目已启用 Godot AI MCP，先按 `godot-ai-mcp` 核对目标会话、项目和可用工具，再读取编辑器状态与相关场景。运行项目后检查运行状态，并分别查看编辑器与游戏日志；有截图能力时可辅助观察画面，但截图不能代替交互检查。若已有适合的 GDScript 测试且工具可用，可用 `test_run` 执行，并核对通过、失败、跳过和加载错误；零个测试或 MCP 调用成功都不等于功能通过。C# 项目还需用项目的 .NET 构建流程检查编译。具体能力以安装版本为准；官方文档入口为[工具说明](https://github.com/hi-godot/godot-ai/blob/main/docs/TOOLS.md)和[测试说明](https://github.com/hi-godot/godot-ai/blob/main/docs/testing.md)。MCP 不可用时继续用编辑器、命令行和现有测试方式完成可执行的检查，并说明缺少了哪些观察。
+下例使用 Godot 4.8 编辑器版，先核对目标版本的 `--help` 和[命令行文档](https://docs.godotengine.org/en/4.8/tutorials/editor/command_line_tutorial.html)。将 `godot`、项目目录和脚本路径换成实际值，按需选择命令。
 
-只有当任务涉及性能或出现症状时做性能验证：固定场景、设备、分辨率与操作，记录基线和变更后数值。使用 [Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) 与 [Debugger Monitors](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html) 看帧时间、内存与节点数量；查明瓶颈后再优化。不要为所有功能套统一性能阈值。
+```sh
+godot --version
+# 首次检出或需要重新导入资源
+godot --headless --path "<项目目录>" --import
+# 仅解析指定的 GDScript
+godot --headless --path "<项目目录>" --script res://main.gd --check-only
+# 运行可独立启动并自行退出的测试入口，如继承 SceneTree 的脚本
+godot --headless --path "<项目目录>" --script res://tests/smoke.gd
+# 有主场景时检查启动，也可增加 --scene res://路径.tscn 指定场景
+godot --headless --path "<项目目录>" --quit-after 3
+```
 
-报告实际执行的命令或操作、结果、未执行项及原因。测试辅助代码以验证真实行为为目标，不写只重复实现的镜像测试。
+同时检查退出码、标准输出、错误流和预期结果。Godot 4.8 实测中，解析错误和运行时 `push_error()` 都可能伴随退出码 0。区分原有日志与新错误，确认预期测试确实执行。自写测试应明确结束，失败时用 [SceneTree.quit(1)](https://docs.godotengine.org/en/4.8/classes/class_scenetree.html#class-scenetree-method-quit) 等方式返回非零值。限帧启动只能观察早期加载，不用它提前截断测试并据此判定成功。
+
+## 运行与交互
+
+- 场景或 UI 有变动时，在游戏中实际操作相关输入，检查反馈、切换、窗口尺寸和调试器。截图只能辅助检查外观。
+- 使用 Godot AI 时先核对项目路径和会话，区分编辑器与游戏日志。插件的 [`test_run`](https://github.com/hi-godot/godot-ai/blob/main/docs/testing.md) 查找 `res://tests/` 下继承 `McpTestSuite` 的 `test_*.gd`，与上面的独立脚本入口不同。核对测试数量、失败、跳过和 `load_errors`。工具不可用时继续做能独立完成的检查。
+- 性能任务或出现卡顿等症状时，固定场景、设备、分辨率和操作，用 [Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) 和 [Monitors](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html) 比较改动前后的帧时间、内存或节点数量。
+
+报告执行过的命令或操作、实际结果和未覆盖项。无法运行图形界面时，列出仍需操作确认的步骤及预期表现。

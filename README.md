@@ -1,39 +1,39 @@
 # Adam 的 Godot 开发技能库
 
-这是面向个人独立游戏开发的 Agent Skills 初版。核心工作方式是：提出一个小功能 → 明确玩法和验收条件 → 在现有 Godot 项目中实现 → 验证 → 记录决策。技能只规定协作方法，不预设第一款游戏一定是战棋，也不要求一次加载全部技能。
+面向个人独立游戏开发。按当前任务选用技能，游戏自己的玩法、引擎版本和目录约定保留在游戏仓库。需求明确时可以直接实现和验证，只有玩法存在分歧才需要先讨论。
 
-## 使用
+## 在 Workspace 接入一个游戏
 
-- 把本仓库作为 Codex 的工作目录时，按任务选择 `.agents/skills/` 中相关的技能；也可以显式指定技能名。
-- 在别的 Godot 项目中使用时，复制所需的技能文件夹到该项目的 `.agents/skills/`；项目特有的约定写在该项目自己的 `AGENTS.md`，不要改成通用规则。
-- 新建独立游戏项目时从 `godot-project-onboarding` 开始，只接入当前需要的技能，并记录本库提交号；每个功能仍独立讨论，不使用固定需求表单。
-- 通常从 `godot-feature-spec` 开始，需求稳定后使用 `godot-feature-build`，完成时使用 `godot-verify` 和 `godot-dev-docs`。其余技能按实际工作调用。
-- 每个项目先确定 Godot 主版本、脚本语言、目标平台和已有目录；技能不能替代这些项目决定。引擎 API 以项目版本对应的官方文档为准。
+假设 `adam-godot-development-skills/` 和 `my-game/` 是两个并列仓库。[Codex 的项目技能发现规则](https://developers.openai.com/codex/skills/)是从工作目录向上查找到 Git 仓库根目录。直接打开 `Workspace/` 或 `my-game/` 时，Codex 不会自动扫描旁边的技能库。
 
-| 技能 | 何时用 |
+从 `Workspace/` 开始时，可直接给 Codex 这条指令，换成自己的游戏目录名即可。
+
+> 请读取 `adam-godot-development-skills/.agents/skills/godot-project-onboarding/SKILL.md`，给 `my-game/` 接入功能实现、验证、官方文档查询这三个技能。保留已有改动，记录来源提交，检查技能发现。
+
+1. 从本库 `.agents/skills/` 复制所选技能的完整文件夹到游戏仓库的 `.agents/skills/`。例如 `my-game/.agents/skills/godot-docs/` 要同时包含 `SKILL.md` 和 `references/`。保留项目自己的 `AGENTS.md`。
+2. 记录来源仓库和提交号，后续按差异更新。复制的版本不会随本库自动改变。同机希望跟随本库更新时，也可为单个技能目录建立符号链接，注意其他机器需要相同的可用路径。
+3. 将工作目录切到游戏仓库，在 Codex 技能列表中核对名称。CLI 可用 `/skills` 查看，输入 `$` 指定技能。未刷新时重启客户端。避免从不同位置重复安装同名技能。
+
+## 按任务选择
+
+| 当前任务 | 技能 |
 | --- | --- |
-| `godot-feature-spec` | 把口头功能想法整理成可验收的需求 |
-| `godot-project-onboarding` | 让新的独立游戏目录接入技能、Git 与可选的 Godot AI |
-| `software-development-standards` | 控制代码改动范围、设计和兼容性 |
-| `godot-docs` | 查证 Godot API、版本差异和官方实践 |
-| `godot-project-design` | 设计目录、场景与模块边界 |
-| `godot-feature-build` | 实现一个已明确的功能切片 |
-| `godot-verify` | 检查脚本、场景、交互、日志和性能 |
-| `godot-ai-mcp` | 将当前 Godot 项目的编辑器连接到 Codex |
-| `godot-dev-docs` | 维护架构、决策与交接文档 |
-| `godot-ui` | 制作或修改游戏内界面与输入 |
-| `godot-assets` | 接入可替换的美术、音频和字体资源 |
-| `godot-game-data` | 设计策划可调整的配置数据 |
-| `godot-git` | 用 Git 管理变更并在提供远端后连接 GitHub |
+| 接入新游戏或已有项目 | [godot-project-onboarding](.agents/skills/godot-project-onboarding/SKILL.md) |
+| 讨论玩家操作、规则与验收条件 | [godot-feature-spec](.agents/skills/godot-feature-spec/SKILL.md) |
+| 实现已明确的功能或修复缺陷 | [godot-feature-build](.agents/skills/godot-feature-build/SKILL.md) |
+| 运行测试、核查日志、交互和性能 | [godot-verify](.agents/skills/godot-verify/SKILL.md) |
+| 查官方 API、教程与版本差异 | [godot-docs](.agents/skills/godot-docs/SKILL.md) · [4.7 / 4.8 主题索引](.agents/skills/godot-docs/references/godot-4-index.md) |
+| 划分场景、目录与模块职责 | [godot-project-design](.agents/skills/godot-project-design/SKILL.md) |
+| 处理菜单、HUD、布局、焦点和点击穿透 | [godot-ui](.agents/skills/godot-ui/SKILL.md) |
+| 接入、替换或交接素材 | [godot-assets](.agents/skills/godot-assets/SKILL.md) |
+| 设计可调整的配置，区分共享数据与实例状态 | [godot-game-data](.agents/skills/godot-game-data/SKILL.md) |
+| 评审代码、重构和兼容性 | [software-development-standards](.agents/skills/software-development-standards/SKILL.md) |
+| 维护项目文档、决策和交接记录 | [godot-dev-docs](.agents/skills/godot-dev-docs/SKILL.md) |
+| 管理 Git 变更、资源元数据与远端同步 | [godot-git](.agents/skills/godot-git/SKILL.md) |
+| 按需连接或操作正在运行的编辑器 | [godot-ai-mcp](.agents/skills/godot-ai-mcp/SKILL.md) |
 
-## 起步范围与暂缓项
+例如，“点击暂停菜单时角色也会移动”可先用 `godot-ui` 定位输入路径，再用 `godot-verify` 复测菜单打开、关闭和恢复操作。这个修复无需先起草需求文档或安装 MCP。
 
-这些技能覆盖了第一批原型最常遇到的协作问题。六边形坐标、回合顺序、寻路、视线、存档、战斗 AI、发布等，应在具体游戏需求出现后再加入专门技能。性能测试也从可复现的场景和基线开始，不先规定统一的内存或 FPS 数值。
+## 维护与来源
 
-本机现已安装并验证 `godot-ai` MCP；它作为每个游戏项目单独启用的编辑器工具使用，不替代游戏行为测试。安装位置见 [本机工具记录](local-tooling.md)。
-
-已阅读并整理常用官方章节：[Godot 4.7 主题索引](.agents/skills/godot-docs/references/godot-4.7-index.md)。索引按开发问题导航，使用时仍需核对目标项目的引擎版本。
-
-## 调研来源与取舍
-
-参见 [调研笔记](research.md)。本库以独立编写为主，软件开发规范改写自用户提供的个人技能；引擎行为优先依据 Godot 官方文档。
+个人规范改写自 Adam 提供的 `software-development-standards`。新经验按[维护约定](AGENTS.md)筛选。参考资料见[调研笔记](research.md)，过去的验证环境见[工具记录](local-tooling.md)。具体项目应核对自己的引擎、语言、平台和可用工具。

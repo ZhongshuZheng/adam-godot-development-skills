@@ -1,10 +1,10 @@
 # 初步调研与设计依据
 
-调查日期：2026-10-25。以下是对公开资料的简要判断；仓库内容和 Godot API 会变化，实际开发时应重新核对目标版本。
+调查日期：2026-10-25。以下各节保留当时对公开资料的简要判断；仓库内容和 Godot API 会变化，实际开发时应重新核对目标版本。
 
 | 来源 | 观察 | 本库的取舍 |
 | --- | --- | --- |
-| [hi-godot/godot-ai](https://github.com/hi-godot/godot-ai) | 提供连接运行中 Godot 编辑器的 MCP 工具，可处理场景、节点、脚本和测试调用；当前 README 的 v4 安装要求为 Godot 4.7+。 | 记录为可选集成，不在没有项目版本和编辑器环境时安装；工具结果仍需独立验证。 |
+| [hi-godot/godot-ai](https://github.com/hi-godot/godot-ai) | 提供连接运行中 Godot 编辑器的 MCP 工具，可处理场景、节点、脚本和测试调用；当时 README 的 v4 安装要求为 Godot 4.7+。 | 记录为可选集成，不在没有项目版本和编辑器环境时安装；工具结果仍需独立验证。 |
 | [godot-fun/gai](https://github.com/godot-fun/gai) | 集成 Agent、媒体处理流程、脚本和 Godot 框架，技能与执行脚本分开。 | 借鉴“说明与自动化分开”的思路；当前不引入整个框架或依赖。 |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 按 Godot 引擎、通用能力、游戏类型及工作流分层，按任务加载。 | 借鉴小技能和按需组合；不整包复制、也暂不预制战棋类型规则。 |
 
@@ -28,4 +28,4 @@
 
 ## Godot AI 接入验证
 
-本机 Godot 4.7.2 满足 [Godot AI v4 的最低版本](https://github.com/hi-godot/godot-ai)。选用 [v4.3.1 官方发布包](https://github.com/hi-godot/godot-ai/releases/tag/v4.3.1)的规范 v4 ZIP、清单与签名，使用发布提交对应的官方验证器校验后安装在独立验证项目。MCP 完成读写往返；安装路径和测试结果见 [本机工具记录](local-tooling.md)。
+当时的 Windows 环境中，Godot 4.7.2 满足 [Godot AI v4 的最低版本](https://github.com/hi-godot/godot-ai)。选用 [v4.3.1 官方发布包](https://github.com/hi-godot/godot-ai/releases/tag/v4.3.1)的规范 v4 ZIP、清单与签名，使用发布提交对应的官方验证器校验后安装在独立验证项目。MCP 完成读写往返；安装路径和测试结果见 [工具验证记录](local-tooling.md)。

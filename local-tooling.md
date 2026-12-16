@@ -1,6 +1,14 @@
-# 本机 Godot AI 工具位置
+# 工具验证记录
 
-核验日期：2026-10-25。本页记录当前电脑的安装状态，不是任何具体游戏的需求或架构。
+下列路径和结果只描述各次验证环境。接入游戏时从项目和当前电脑重新确认版本、路径及插件状态。
+
+## macOS · 2026-12-16
+
+- 编辑器可执行文件为 `/Applications/Godot.app/Contents/MacOS/Godot`，`--version` 返回 `4.8.stable.official.6b1d9928d`。命令行未配置 `godot` 时可直接使用这个完整路径。
+- 在独立临时项目中检查了首次导入、GDScript 解析、SceneTree 测试和限帧启动。测试成功和显式失败分别返回 0 和 1。故意制造的解析错误与运行时 `push_error()` 都有错误日志，退出码仍为 0。命令见[验证技能](.agents/skills/godot-verify/SKILL.md)。
+- 使用本机 Codex CLI 的 `skills/list` 核对了技能库、工作区根目录和选择性复制后的游戏仓库子目录。未在这台 Mac 验证 Godot AI 或图形交互。
+
+## Windows · 2026-10-25
 
 | 内容 | 位置或版本 |
 | --- | --- |
@@ -11,6 +19,4 @@
 | Godot AI 验证项目 | `D:\GodotProj\godot_ai_mcp_smoke`，插件 4.3.1，含官方发布包与验证记录 |
 | Codex MCP | 全局条目 `godot-ai`，运行 `D:\SoftWares\uv\uvx.exe`，连接默认 8000/9500 端口 |
 
-验证项目的插件包通过官方发布提交对应的验证器校验了签名、版本身份、ZIP 和文件清单。MCP 初始化、工具列表、项目会话、编辑器状态和创建 `res://main.tscn` 均已通过。该项目用于接入检查；之后的游戏项目仍分别放在 `D:\GodotProj`，分别安装插件。
-
-重启 PowerShell、Godot 或 Codex 后才会读取更新后的用户 PATH。若某项目占用不同端口或插件版本改变，使用该项目 Godot AI Dock 的 Configure 更新 Codex 条目，再刷新 MCP 连接。关闭编辑器后该项目的 MCP 工具暂时无法操作，重新打开并启用插件即可。
+验证项目的插件包通过官方发布提交对应的验证器校验了签名、版本身份、ZIP 和文件清单。MCP 初始化、工具列表、项目会话、编辑器状态和创建 `res://main.tscn` 均已通过。该项目用于接入检查；当时使用的游戏项目根目录为 `D:\GodotProj`。

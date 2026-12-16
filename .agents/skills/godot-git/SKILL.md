@@ -1,12 +1,16 @@
 ---
 name: godot-git
-description: 为独立 Godot 项目建立 Git 版本记录，并在用户提供 GitHub 仓库或创建要求后连接远端；适用于分功能提交、差异审查与回退。
+description: 管理 Godot 项目的 Git 跟踪规则、资源移动、提交审查和远端同步，处理导入设置、UID 与导出凭据。
 ---
 
 # Git 版本控制
 
-先确认当前目录是哪个游戏项目或技能库、是否已有仓库、远端、未提交更改及用户工作。不要重置、覆盖或提交不属于本次工作的改动。新项目可以初始化本地 Git；是否创建 GitHub 仓库、公开还是私有以及连接哪个账号，需要用户给定目的地。
+用 `git rev-parse --show-toplevel`、`git status -sb` 和 `git remote -v` 确认仓库边界、分支、用户改动和目标远端。注意游戏目录可能位于另一个仓库下。按任务范围初始化或连接仓库，沿用现有认证，避免在聊天和仓库暴露凭据。
 
-Godot 4.1+ 项目按 [官方版本控制说明](https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html) 忽略 `.godot/` 和生成的 `*.translation`，保留项目源文件、场景、资源及必要导入配置。其他引擎版本先核对相应文档。检查大文件、密钥、导出凭据、第三方素材许可与换行符配置，再提交。插件代码和资源进入仓库前明确来源。
+## 哪些文件一起提交
 
-每个提交围绕一个可理解的功能或修复；提交前看 `git diff`、`git status` 和验证结果。远端连接优先使用已有认证方式；不要要求用户把 SSH 私钥或令牌粘贴进聊天。推送、PR 或发布按用户对目标仓库的授权执行，并说明分支、提交和未解决的冲突。
+- 提交项目配置、场景、脚本、资源源文件及旁边的 [`.import` 导入设置](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html)。移动资源后检查场景引用与重新导入结果。
+- Godot 4.4 起，脚本和着色器旁生成的 [`.uid` 文件](https://godotengine.org/article/uid-changes-coming-to-godot-4-4/) 要随源文件提交、移动或删除。检查未跟踪文件，避免漏掉新 UID。
+- Godot 4.1+ 忽略 `.godot/` 和从 CSV 生成的 `*.translation`。3.x 和 4.0 的[忽略规则](https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html)不同，尤其检查 `export_presets.cfg` 中的敏感信息。
+
+提交前核对未暂存和已暂存差异（`git diff`、`git diff --cached`）、大文件、密钥、导出凭据、素材与插件许可、换行符及验证结果。按功能或修复组织提交，保留用户无关的工作和暂存状态。按授权目标推送、开 PR 或发布。远端有分歧时先检查历史，避免强推覆盖他人提交。报告分支、提交和未解决的冲突。
